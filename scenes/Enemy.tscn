@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://x6m2b8ne25is"]
+
+[ext_resource type="Script" uid="uid://deukjh480lsv7" path="res://scripts/enemy.gd" id="1_3gvst"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_gqquq"]
+radius = 4.5
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_tt7e2"]
+radius = 1.6
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_s7bn3"]
+size = Vector3(4, 4, 4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3gvst"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_55jtl"]
+material = SubResource("StandardMaterial3D_3gvst")
+size = Vector3(4, 4, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mpr68"]
+size = Vector3(4, 4, 4)
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=1349057101]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_3gvst")
+
+[node name="OuterSphere" type="Area3D" parent="." unique_id=1690019245]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="OuterSphere" unique_id=1225485421]
+shape = SubResource("SphereShape3D_gqquq")
+debug_color = Color(0.87058824, 1, 0.627451, 0.41960785)
+
+[node name="InnerSphere" type="Area3D" parent="." unique_id=444534900]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InnerSphere" unique_id=1830942073]
+shape = SubResource("SphereShape3D_tt7e2")
+
+[node name="ColliderComplex" type="Area3D" parent="." unique_id=1284827742]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ColliderComplex" unique_id=977436190]
+shape = SubResource("BoxShape3D_s7bn3")
+debug_color = Color(0.49019608, 0, 0, 0.41960785)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1788907289]
+mesh = SubResource("BoxMesh_55jtl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=629491726]
+shape = SubResource("BoxShape3D_mpr68")
+debug_color = Color(0.60810435, 0, 0.94780666, 1)
+
+[connection signal="body_entered" from="OuterSphere" to="." method="_on_outer_sphere_body_entered"]
+[connection signal="body_exited" from="OuterSphere" to="." method="_on_outer_sphere_body_exited"]
+[connection signal="body_entered" from="InnerSphere" to="." method="_on_inner_sphere_body_entered"]
+[connection signal="body_entered" from="ColliderComplex" to="." method="_on_collider_complex_body_entered"]
